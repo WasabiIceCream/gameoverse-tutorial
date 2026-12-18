@@ -1,6 +1,6 @@
 package net.gameoverse.tutorial.mixin;
 
-import dev.isxander.controlify.gui.guide.PrecomputedLines;
+import dev.isxander.controlify.impl.gui.guide.PrecomputedLines;
 import net.gameoverse.tutorial.HintHud;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -14,10 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Controlify's in-game button guide draws its left column from the top-left corner; while tutorial hints show there,
  * the column moves down under them. Only in game (no screen open) and only with the guide at the top.
- * {@code GuideRenderer.extractLines(graphics, lines, font, width, height, bottom, right, ...)}, Controlify 3.5.3;
+ * {@code GuideRenderer.extractLines(graphics, lines, font, width, height, bottom, right, ...)}, Controlify 4.1 (moved under {@code impl} from 3.x's {@code gui.guide});
  * own optional mixin config with require 0, so a changed Controlify just leaves the guide where it was.
  */
-@Mixin(targets = "dev.isxander.controlify.gui.guide.GuideRenderer")
+@Mixin(targets = "dev.isxander.controlify.impl.gui.guide.GuideRenderer")
 abstract class GuideRendererMixin {
     @Unique
     private static boolean gameoverseTutorial$pushed;

@@ -130,7 +130,13 @@ public final class TutorialClient implements ClientModInitializer {
                     Class<?> api = Class.forName("dev.isxander.controlify.api.ControlifyApi");
                     get = api.getMethod("get");
                     mode = api.getMethod("currentInputMode");
-                    isController = Class.forName("dev.isxander.controlify.InputMode").getMethod("isController");
+                    Class<?> inputMode;
+                    try {
+                        inputMode = Class.forName("dev.isxander.controlify.api.InputMode"); // Controlify 4
+                    } catch (ClassNotFoundException e) {
+                        inputMode = Class.forName("dev.isxander.controlify.InputMode"); // Controlify 3
+                    }
+                    isController = inputMode.getMethod("isController");
                 }
                 if (get == null) {
                     return false;
